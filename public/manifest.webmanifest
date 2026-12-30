@@ -1,0 +1,19 @@
+{
+  "name": "Uyir Nanbar · உயிர் நண்பர்",
+  "short_name": "Uyir Nanbar",
+  "description": "City pet adoption and lost-and-found board. Tamil & English, privacy-first, no ads or payments.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF8F3",
+  "theme_color": "#0F5C4D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
