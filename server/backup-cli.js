@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { backup } from 'node:sqlite';
 import { BACKUPS_DIR, DB_PATH } from './config.js';
 import { getDb, closeDb } from './db.js';
@@ -25,7 +26,7 @@ export function restoreBackup(backupFile, targetPath = DB_PATH) {
   return targetPath;
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const cmd = process.argv[2] || 'backup';
   if (cmd === 'backup') {

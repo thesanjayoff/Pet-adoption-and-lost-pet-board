@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   APP_CONFIG,
   CITY_AREAS,
@@ -1314,7 +1315,7 @@ export function createApp({ dbPath = null, seed = RUNTIME.SEED_DEMO_DATA } = {})
   return { app, db };
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const { app } = createApp();
   app.listen(RUNTIME.PORT, () => {
